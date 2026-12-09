@@ -42,10 +42,22 @@ class NFA:
     accepts: set[int] = field(default_factory=set)
 
     def simulate(self, s: str) -> bool:
-        """True iff this NFA accepts string s (on-the-fly subset simulation
-        with epsilon closures). Must handle epsilon cycles."""
-        # TODO(PART A2/A3): implement
-        raise NotImplementedError("NFA.simulate is not implemented yet")
+        current = eps_closure(self, {self.start})
+
+        for char in s:
+            next_states = set()
+
+            for state in current:
+                next_states.update(
+                    self.transitions.get(state, {}).get(char, set())
+                )
+
+            current = eps_closure(self, next_states)
+
+            if not current:
+                return False
+
+        return bool(current & self.accepts)
 
 
 @dataclass
@@ -58,9 +70,15 @@ class DFA:
     accepts: dict[int, str] = field(default_factory=dict)
 
     def simulate(self, s: str) -> str | None:
-        """Return the accepting label for s, or None if rejected/incomplete."""
-        # TODO(PART A3): implement
-        raise NotImplementedError("DFA.simulate is not implemented yet")
+        current = self.start
+
+        for char in s:
+            current = self.transitions.get(current, {}).get(char)
+
+            if current is None:
+                return None
+
+        return self.accepts.get(current)
 
 
 @dataclass
@@ -71,9 +89,18 @@ class Token:
 
 
 def eps_closure(nfa: NFA, states: set[int]) -> set[int]:
-    """Epsilon closure of a set of NFA states."""
-    # TODO(PART A2/A3): implement
-    raise NotImplementedError("eps_closure is not implemented yet")
+    closure = set(states)
+    stack = list(states)
+
+    while stack:
+        state = stack.pop()
+
+        for target in nfa.transitions.get(state, {}).get(EPS, set()):
+            if target not in closure:
+                closure.add(target)
+                stack.append(target)
+
+    return closure
 
 
 def determinize(nfa: NFA, label_of: dict[int, str], priority: list[str]) -> DFA:
