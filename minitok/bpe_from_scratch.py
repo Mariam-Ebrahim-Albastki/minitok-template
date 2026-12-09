@@ -1,37 +1,70 @@
-"""BONUS — Byte-Pair Encoding from scratch (+2% course-total bonus).
-
-Standard library ONLY in this module (tiktoken is for Part B comparisons,
-not here). Implement:
-
-  train_bpe(corpus: str, num_merges: int) -> list[tuple[str, str]]
-      Learn `num_merges` merge rules from the corpus. Start from the
-      character-level vocabulary; repeatedly merge the most frequent
-      adjacent pair; record rules in order. Ties: deterministic (e.g.,
-      lexicographically smallest pair first).
-
-  encode(text: str, merges: list[tuple[str, str]]) -> list[str]
-      Apply merge rules in training order to `text` (start from its
-      character sequence) and return the final token list.
-
-  decode(tokens: list[str]) -> str
-      Inverse of encode (concatenation).
-
-Autograded by tests/test_bpe_bonus.py. Keep the exact signatures above.
-"""
 
 from __future__ import annotations
 
 
 def train_bpe(corpus: str, num_merges: int) -> list[tuple[str, str]]:
-    # TODO(BONUS): implement
-    raise NotImplementedError("train_bpe is not implemented yet (bonus)")
+    tokens = list(corpus)
+    merges = []
+
+    for _ in range(max(0, num_merges)):
+        pair_counts = {}
+
+        for i in range(len(tokens) - 1):
+            pair = (tokens[i], tokens[i + 1])
+            pair_counts[pair] = pair_counts.get(pair, 0) + 1
+
+        if not pair_counts:
+            break
+
+        best_pair = min(
+            pair_counts,
+            key=lambda pair: (-pair_counts[pair], pair)
+        )
+
+        merges.append(best_pair)
+
+        merged_tokens = []
+        i = 0
+
+        while i < len(tokens):
+            if (
+                i < len(tokens) - 1
+                and (tokens[i], tokens[i + 1]) == best_pair
+            ):
+                merged_tokens.append(tokens[i] + tokens[i + 1])
+                i += 2
+            else:
+                merged_tokens.append(tokens[i])
+                i += 1
+
+        tokens = merged_tokens
+
+    return merges
 
 
 def encode(text: str, merges: list[tuple[str, str]]) -> list[str]:
-    # TODO(BONUS): implement
-    raise NotImplementedError("encode is not implemented yet (bonus)")
+    tokens = list(text)
+
+    for left, right in merges:
+        merged_tokens = []
+        i = 0
+
+        while i < len(tokens):
+            if (
+                i < len(tokens) - 1
+                and tokens[i] == left
+                and tokens[i + 1] == right
+            ):
+                merged_tokens.append(left + right)
+                i += 2
+            else:
+                merged_tokens.append(tokens[i])
+                i += 1
+
+        tokens = merged_tokens
+
+    return tokens
 
 
 def decode(tokens: list[str]) -> str:
-    # TODO(BONUS): implement
-    raise NotImplementedError("decode is not implemented yet (bonus)")
+    return "".join(tokens)
