@@ -248,14 +248,50 @@ def build_token_dfa(spec: "TokenSpec") -> DFA:
 
 
 
-def scan(dfa: DFA, spec: "TokenSpec", text: str) -> list[Token]:
-    """Tokenize `text` by repeated maximal munch from the DFA start state.
 
-    At each position: walk the DFA as far as possible, remember the last
-    accepting label seen and its length; emit that Token (longest match);
-    if the class has skip=true, discard instead. On no match, raise
-    ScanError with the failing position. Must handle end-of-input while
-    inside a token (e.g. text ending in an identifier).
-    """
-    # TODO(PART A4): implement
-    raise NotImplementedError("scan is not implemented yet")
+def scan(dfa: DFA, spec: "TokenSpec", text: str) -> list[Token]:
+    found_tokens = []
+    start_pos = 0
+
+    skip_names = {item.name for item in spec.tokens if item.skip}
+
+    while start_pos < len(text):
+        current_state = dfa.start
+        cursor = start_pos
+
+        best_name = dfa.accepts.get(current_state)
+        best_end = start_pos if best_name is not None else -1
+
+        while cursor < len(text):
+            letter = text[cursor]
+            next_state = dfa.transitions.get(current_state, {}).get(letter)
+
+            if next_state is None or next_state == -1:
+                break
+
+            current_state = next_state
+            cursor += 1
+
+            if current_state in dfa.accepts:
+                best_name = dfa.accepts[current_state]
+                best_end = cursor
+
+        if best_end <= start_pos:
+            raise ScanError(
+                f"Cannot recognize token at position {start_pos}",
+                start_pos
+            )
+
+        if best_name not in skip_names:
+            found_tokens.append(
+                Token(
+                    type=best_name,
+                    lexeme=text[start_pos:best_end],
+                    position=start_pos
+                )
+            )
+
+        start_pos = best_end
+
+    return found_tokens
+
