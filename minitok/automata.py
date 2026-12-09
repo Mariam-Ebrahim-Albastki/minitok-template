@@ -103,29 +103,149 @@ def eps_closure(nfa: NFA, states: set[int]) -> set[int]:
     return closure
 
 
-def determinize(nfa: NFA, label_of: dict[int, str], priority: list[str]) -> DFA:
-    """Subset construction (Sipser §1.2) producing a tokenizer DFA.
 
-    label_of: NFA accept state -> token-class name.
-    priority: token-class names from highest to lowest priority; when a
-    DFA state contains several labeled NFA accept states, keep the label
-    with the highest priority (this implements tie-breaking).
-    Transitions must be total over `nfa.alphabet` (use a dead state -1 or
-    omit transitions to it consistently and document your choice).
-    """
-    # TODO(PART A3): implement
-    raise NotImplementedError("determinize is not implemented yet")
+def determinize(nfa: NFA, label_of: dict[int, str], priority: list[str]) -> DFA:
+    priority_order = {
+        name: index for index, name in enumerate(priority)
+    }
+
+    start_set = frozenset(eps_closure(nfa, {nfa.start}))
+
+    state_ids = {start_set: 0}
+    unprocessed = [start_set]
+
+    dfa = DFA(
+        states={0},
+        alphabet=set(nfa.alphabet),
+        transitions={},
+        start=0,
+        accepts={}
+    )
+
+    dead_state_used = False
+
+    while unprocessed:
+        current_set = unprocessed.pop(0)
+        current_id = state_ids[current_set]
+
+        dfa.transitions[current_id] = {}
+
+        matching_labels = [
+            label_of[state]
+            for state in current_set
+            if state in label_of
+        ]
+
+        if matching_labels:
+            dfa.accepts[current_id] = min(
+                matching_labels,
+                key=lambda name: priority_order.get(name, float("inf"))
+            )
+
+        for symbol in sorted(nfa.alphabet):
+            next_states = set()
+
+            for state in current_set:
+                next_states.update(
+                    nfa.transitions.get(state, {}).get(symbol, set())
+                )
+
+            next_set = frozenset(eps_closure(nfa, next_states))
+
+            if not next_set:
+                dfa.transitions[current_id][symbol] = -1
+                dead_state_used = True
+                continue
+
+            if next_set not in state_ids:
+                new_id = len(state_ids)
+                state_ids[next_set] = new_id
+                dfa.states.add(new_id)
+                unprocessed.append(next_set)
+
+            dfa.transitions[current_id][symbol] = state_ids[next_set]
+
+    if dead_state_used:
+        dfa.states.add(-1)
+        dfa.transitions[-1] = {
+            symbol: -1 for symbol in nfa.alphabet
+        }
+
+    return dfa
+
+
 
 
 def build_token_dfa(spec: "TokenSpec") -> DFA:
-    """Compile every token class of the spec into one combined DFA.
+    from .regex_compiler import compile_regex
 
-    Steps: compile each class regex to an NFA (regex_compiler), union the
-    NFAs with a new start state and epsilon edges, then determinize with
-    per-class labels and spec-order priority.
-    """
-    # TODO(PART A3): implement
-    raise NotImplementedError("build_token_dfa is not implemented yet")
+    combined = NFA(
+        states={0},
+        alphabet=set(),
+        transitions={0: {EPS: set()}},
+        start=0,
+        accepts=set()
+    )
+
+    label_of = {}
+    next_state_id = 1
+
+    for token in spec.tokens:
+        token_nfa = compile_regex(token.regex)
+
+        all_states = set(token_nfa.states)
+        all_states.add(token_nfa.start)
+        all_states.update(token_nfa.accepts)
+
+        for source, paths in token_nfa.transitions.items():
+            all_states.add(source)
+            for targets in paths.values():
+                all_states.update(targets)
+
+        mapping = {
+            old_state: next_state_id + index
+            for index, old_state in enumerate(sorted(all_states))
+        }
+
+        next_state_id += len(mapping)
+
+        combined.states.update(mapping.values())
+
+        combined.transitions[0][EPS].add(
+            mapping[token_nfa.start]
+        )
+
+        combined.alphabet.update(token_nfa.alphabet)
+
+        for source, paths in token_nfa.transitions.items():
+            new_source = mapping[source]
+
+            combined.transitions.setdefault(new_source, {})
+
+            for symbol, targets in paths.items():
+                new_targets = {
+                    mapping[target] for target in targets
+                }
+
+                combined.transitions[new_source].setdefault(
+                    symbol, set()
+                ).update(new_targets)
+
+                if symbol != EPS:
+                    combined.alphabet.add(symbol)
+
+        for accept_state in token_nfa.accepts:
+            new_accept = mapping[accept_state]
+
+            combined.accepts.add(new_accept)
+            label_of[new_accept] = token.name
+
+    return determinize(
+        combined,
+        label_of,
+        spec.names
+    )
+
 
 
 def scan(dfa: DFA, spec: "TokenSpec", text: str) -> list[Token]:
