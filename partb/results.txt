@@ -1,0 +1,88 @@
+﻿=== Corpus Information ===
+Corpus size: 2536 bytes
+
+=== Tokenizer Comparison ===
+Minitok token classes: 7
+Minitok total tokens: 372
+Minitok unique lexemes: 214
+tiktoken vocabulary size: 100277
+tiktoken total tokens: 494
+
+=== Sample Comparison ===
+
+Sample: antidisestablishmentarianism
+Minitok count: 1
+Minitok tokens: ['antidisestablishmentarianism']
+tiktoken count: 6
+tiktoken pieces: [b'ant', b'idis', b'establish', b'ment', b'arian', b'ism']
+
+Sample: pneumonoultramicroscopicsilicovolcanoconiosis
+Minitok count: 1
+Minitok tokens: ['pneumonoultramicroscopicsilicovolcanoconiosis']
+tiktoken count: 17
+tiktoken pieces: [b'p', b'ne', b'um', b'on', b'oul', b'tram', b'icro', b'sc', b'op', b'ics', b'il', b'ic', b'ov', b'ol', b'cano', b'con', b'iosis']
+
+Sample: veryLongVariableNameForTokenizationExperiment
+Minitok count: 1
+Minitok tokens: ['veryLongVariableNameForTokenizationExperiment']
+tiktoken count: 8
+tiktoken pieces: [b'very', b'Long', b'Variable', b'Name', b'For', b'Token', b'ization', b'Experiment']
+
+Sample: 123456789
+Minitok count: 1
+Minitok tokens: ['123456789']
+tiktoken count: 3
+tiktoken pieces: [b'123', b'456', b'789']
+
+Sample: 3.14159265
+Minitok count: 1
+Minitok tokens: ['3.14159265']
+tiktoken count: 5
+tiktoken pieces: [b'3', b'.', b'141', b'592', b'65']
+
+Sample: ≡ƒÿè
+Minitok count: 1
+Minitok tokens: ['≡ƒÿè']
+tiktoken count: 2
+tiktoken pieces: [b'\xf0\x9f\x98', b'\x8a']
+
+Sample: ≡ƒÜÇ
+Minitok count: 1
+Minitok tokens: ['≡ƒÜÇ']
+tiktoken count: 3
+tiktoken pieces: [b'\xf0\x9f', b'\x9a', b'\x80']
+
+=== Scratch BPE Experiment ===
+Number of merges: 100
+First 10 merges: [('e', 'r'), ('e', ' '), ('e', 'n'), ('s', ' '), ('a', 'n'), ('i', 'n'), ('p', 'r'), ('a', 't'), ('o', 'n'), ('t', 'o')]
+Scratch BPE total tokens: 1380
+tiktoken total tokens: 494
+Round-trip successful: True
+
+Sample: antidisestablishmentarianism
+Scratch BPE tokens: ['ant', 'id', 'is', 'es', 't', 'ab', 'l', 'is', 'h', 'm', 'ent', 'ar', 'i', 'an', 'is', 'm']
+tiktoken pieces: [b'ant', b'idis', b'establish', b'ment', b'arian', b'ism']
+
+Sample: pneumonoultramicroscopicsilicovolcanoconiosis
+Scratch BPE tokens: ['p', 'n', 'e', 'um', 'on', 'o', 'ul', 't', 'r', 'am', 'ic', 'r', 'o', 's', 'co', 'p', 'ic', 's', 'il', 'ic', 'o', 'v', 'ol', 'c', 'an', 'o', 'c', 'on', 'i', 'o', 's', 'is']
+tiktoken pieces: [b'p', b'ne', b'um', b'on', b'oul', b'tram', b'icro', b'sc', b'op', b'ics', b'il', b'ic', b'ov', b'ol', b'cano', b'con', b'iosis']
+
+Sample: veryLongVariableNameForTokenizationExperiment
+Scratch BPE tokens: ['ver', 'y', 'L', 'on', 'g', 'V', 'ar', 'i', 'ab', 'le', 'N', 'am', 'e', 'F', 'or', 'T', 'o', 'ken', 'ization', 'E', 'x', 'p', 'er', 'i', 'm', 'ent']
+tiktoken pieces: [b'very', b'Long', b'Variable', b'Name', b'For', b'Token', b'ization', b'Experiment']
+
+Sample: 123456789
+Scratch BPE tokens: ['1', '2', '3', '4', '5', '6', '7', '8', '9']
+tiktoken pieces: [b'123', b'456', b'789']
+
+Sample: 3.14159265
+Scratch BPE tokens: ['3', '.', '1', '4', '1', '5', '9', '2', '6', '5']
+tiktoken pieces: [b'3', b'.', b'141', b'592', b'65']
+
+Sample: ≡ƒÿè
+Scratch BPE tokens: ['≡ƒÿè']
+tiktoken pieces: [b'\xf0\x9f\x98', b'\x8a']
+
+Sample: ≡ƒÜÇ
+Scratch BPE tokens: ['≡ƒÜÇ']
+tiktoken pieces: [b'\xf0\x9f', b'\x9a', b'\x80']

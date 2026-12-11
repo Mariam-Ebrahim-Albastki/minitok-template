@@ -1,0 +1,49 @@
+def calculate_total(price, quantity):
+    total = price * quantity
+    return total
+
+def calculate_average(numbers):
+    result = sum(numbers) / len(numbers)
+    return result
+
+student_name = "Rufaida"
+student_score = 95
+maximum_score = 100
+product_price = 19.99
+quantity = 5
+total_price = calculate_total(product_price, quantity)
+veryLongVariableNameForTokenizationExperiment = 123456789
+
+if student_score >= 90:
+    print("Excellent")
+else:
+    print("Keep practicing")
+
+numbers = [10, 20, 30, 40, 50]
+average = calculate_average(numbers)
+print(average)
+print(total_price)
+
+Technology has become an important part of everyday life. People use computers and smartphones to communicate, study, work, and access information. Programming languages allow developers to create applications that solve different problems. Before a computer can understand a program, the source code must be divided into smaller units called tokens. These tokens may represent identifiers, numbers, operators, or other meaningful elements. Tokenization is an important step in programming language processing and artificial intelligence.
+
+Large language models use a different approach to tokenization. Instead of recognizing only predefined token classes, they can divide words into smaller subword units. This approach helps language models process unfamiliar words and complicated expressions. Common words may require fewer tokens, while unusual words and long identifiers may require more. The efficiency of a tokenizer depends on its vocabulary and the characteristics of the input text. Comparing different tokenization methods helps students understand the relationship between theoretical computer science and modern artificial intelligence.
+
+Regular expressions and finite automata provide useful mathematical tools for recognizing patterns. A deterministic finite automaton processes input characters by moving between states. Byte pair encoding uses repeated merges of frequently occurring adjacent symbols. Both approaches divide text into meaningful units, but they follow different rules and produce different results.
+
+Rare words:
+antidisestablishmentarianism
+pneumonoultramicroscopicsilicovolcanoconiosis
+sesquipedalian
+cryptographically
+incomprehensibility
+
+Long identifiers:
+calculateMonthlyAverageTemperature
+maximumNumberOfAvailableConnections
+veryLongVariableNameForTokenizationExperiment
+
+Numbers:
+42 100 2026 123456789 3.14159265 0.000123 999999999
+
+Emojis:
+😊 🚀 🌸 💻 🔥 🎉
