@@ -130,3 +130,9 @@ Partial bonus is not awarded; the gate is all-or-nothing.
    run at least once (even if red).
 2. **Final submission:** the last push before the deadline announced on
    Blackboard is graded.
+   
+## Tools Used
+
+- **ChatGPT (OpenAI):** Used to assist with code development, identify and fix programming errors, review code functionality, and verify the overall project implementation and completeness.
+- **Visual Studio Code:** Used for writing, editing, and debugging code.
+- **GitHub:** Used for version control, code management, and collaboration.

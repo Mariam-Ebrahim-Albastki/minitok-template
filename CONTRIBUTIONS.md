@@ -1,21 +1,17 @@
 # Contribution Sheet — ITCS317 minitok Project
 
-**Required for pairs.** If you worked individually, delete the second row and
-write "Individual work" in the table below.
+## Team Members
 
-## Team
-
-| Name | Student ID | GitHub username |
+| Name | Student ID | GitHub Username |
 |---|---|---|
-| <!-- full name --> | <!-- ID --> | <!-- @username --> |
-| <!-- full name --> | <!-- ID --> | <!-- @username --> |
+| Mariam Ebrahim Juma | 202305773 | Mariam-Ebrahim-Albastki |
+| Rufaida Hussain Albakri | 202311100 | Rf175 |
 
 ## Contributions
 
-Describe what each member actually did — be specific (parts, modules, tests,
-report sections). The shares must sum to 100%.
-
-| Member | Main contributions | Approx. share |
+| Member | Main Contributions | Approx. Share |
 |---|---|---|
-| <!-- name --> | <!-- e.g. A1 spec loader, A2 regex parser, CLI, report §comparison --> | <!-- % --> |
-| <!-- name --> | <!-- e.g. A3 determinization, A4 scanner, examples, report §theory --> | <!-- % --> |
+| Mariam Ebrahim Juma | Part A1 – Token Specification Loader; Part A4 – Maximal Munch Scanner and CLI; Part B – Writing, organizing, and formatting the complete comparison report. | 50% |
+| Rufaida Hussain Albakri | Part A2 – Regex to NFA; Part A3 – NFA to DFA; Part B – Corpus preparation and Tiktoken experiments; Bonus – Scratch BPE implementation and experiments. | 50% |
+
+**Note:** Both members contributed to different parts of the project and collaborated to complete the final submission.
